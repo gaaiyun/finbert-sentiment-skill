@@ -20,11 +20,11 @@ python scripts/analyze.py --batch texts.txt --output results.csv --format csv
 
 ## 功能特性
 
-- ✅ 金融领域预训练模型
-- ✅ 三分类：正面/负面/中性
-- ✅ 输出置信度分数
-- ✅ 支持批量处理
-- ✅ JSON/CSV 格式输出
+- 金融领域预训练模型
+- 三分类：正面/负面/中性
+- 输出置信度分数
+- 支持批量处理
+- JSON/CSV 格式输出
 
 ## 输出示例
 
