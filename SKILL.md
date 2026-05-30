@@ -6,11 +6,12 @@
 
 ## 功能
 
-- 📊 金融文本情感分析（正面/负面/中性）
-- 📄 支持单文本和批量文本处理
-- 🎯 输出情感分数和置信度
-- 💾 支持 JSON/CSV 格式输出
-- 🚀 基于 Hugging Face transformers
+- 金融文本情感分析（正面/负面/中性）
+- 支持单文本和批量文本处理
+- 输出情感分数和置信度
+- 支持 JSON/CSV 格式输出
+- 基于 Hugging Face transformers
+- 无模型环境下自动降级到内置词典规则法
 
 ## 使用方法
 
@@ -84,9 +85,9 @@ text,sentiment,score,positive,negative,neutral
 - 建议使用 GPU 加速（可选）
 - 适用于英文金融文本
 
-## 作者
+## 说明
 
-派蒙 (Paimon) - 基于 ProsusAI/finbert 二次开发
+基于 ProsusAI/finbert 二次开发。
 
 ## 许可证
 
