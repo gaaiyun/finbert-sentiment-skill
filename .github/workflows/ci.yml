@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # 词典回退路径纯 stdlib，不安装 torch/transformers/pandas；
+      # 显式强制走 fallback，保证无模型环境下测试走轻路径。
+      FINBERT_FORCE_FALLBACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        # tests/test_fallback.py 仅依赖 src.fallback（纯标准库），
+        # 测试本身只需要 pytest，重模型依赖按轻路径不安装。
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: Run pytest
+        run: python -m pytest tests/ -o addopts="" -v
